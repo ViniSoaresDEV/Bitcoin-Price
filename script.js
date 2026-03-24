@@ -1,14 +1,14 @@
-const result = document.querySelector("div#bitcoin-box");
-const btn = document.querySelector("button#btn-bitcoin");
-const key = "96583e70073395a50a9fefe0f797bb0177532be864e985d9c8befca6459d20f9";
+const result = document.querySelector('div#bitcoin-box');
+const btn = document.querySelector('button#btn-bitcoin');
+import { env } from './config.js';
 let interval = null; // control variable
 
-btn.addEventListener("click", (e) => {
+btn.addEventListener('click', (e) => {
   e.preventDefault();
 
-  result.innerHTML = "";
+  result.innerHTML = '';
 
-  if (btn.textContent === "Consultar preço") {
+  if (btn.textContent === 'Consultar preço') {
     bitcoinRequest(); // função para fazer a requisição dos dados da API
     startUpdates(); // função para atualizar automaticamente os dados a cada 20 segundos
   } else {
@@ -17,39 +17,40 @@ btn.addEventListener("click", (e) => {
 });
 
 function startUpdates() {
-  btn.textContent = "Parar atualização";
+  btn.textContent = 'Parar atualização';
   interval = setInterval(() => {
-    showMessage("Atualizando...");
-    setTimeout(() => bitcoinRequest(), 2000);
+    showMessage('Atualizando...');
+    bitcoinRequest();
   }, 20000);
 }
 
 function stopUpdates() {
   clearInterval(interval);
   interval = null;
-  showMessage("Clique no botão para ver o preço atual do Bitcoin!");
-  btn.textContent = "Consultar Preço";
+  showMessage('Clique no botão para ver o preço atual do Bitcoin!');
+  btn.textContent = 'Consultar preço';
 }
 
 async function bitcoinRequest() {
   try {
-    const url = `https://data-api.coindesk.com/index/cc/v1/latest/tick?market=ccix&instruments=BTC-USD&api_key=${key}`;
+    const url = `https://data-api.coindesk.com/index/cc/v1/latest/tick?market=ccix&instruments=BTC-USD&api_key=${env.API_KEY}`;
 
     const request = await fetch(url);
     const response = await request.json();
-    const data = response.Data["BTC-USD"].VALUE; // pegando o valor do Bitcoin no objeto json
+    const data = response.Data['BTC-USD'].VALUE; // pegando o valor do Bitcoin no objeto json
     convertPrice(data); // função recebe o valor em dólar americano e converte para Real
   } catch (error) {
-    showMessage("Erro ao carregar preço. Tente novamente.");
-    console.error("Erro na API:", error);
+    showMessage('Erro ao carregar preço. Tente novamente.');
+    console.error('Erro na API:', error);
   }
 }
 
 function convertPrice(data) {
-  const bitcoinUSD = `Valor em dólar: $${data.toLocaleString("en-US")}`;
-  const convertToBRL = data * 5.5;
+  // Em um projeto real, buscaríamos essa cotação de uma API de moedas
+  const bitcoinUSD = `Valor em dólar: $${data.toLocaleString('en-US')}`;
+  const convertToBRL = data * 5.27;
   const bitcoinBRL = `Valor em real: R$ ${convertToBRL.toLocaleString(
-    "pt-BR"
+    'pt-BR',
   )}`;
 
   showBitcoinPrice(bitcoinBRL, bitcoinUSD); // função para exibir os dados no campo do html
@@ -57,7 +58,7 @@ function convertPrice(data) {
 
 function showBitcoinPrice(BRL, USD) {
   const prices = [BRL, USD]; // cria um array com os dados recebidos (real e dólar)
-  result.innerHTML = "";
+  result.innerHTML = '';
   prices.forEach((value) => {
     // para cada dado será criado um parágrafo no html para exibir o resultado
     const paragraphy = createP();
@@ -67,7 +68,7 @@ function showBitcoinPrice(BRL, USD) {
 }
 
 function createP() {
-  const p = document.createElement("p");
+  const p = document.createElement('p');
   return p;
 }
 
