@@ -21,7 +21,7 @@ Um aplicativo web simples para consultar o preço atual do Bitcoin em tempo real
 1. Clone o repositório:
 
    ```bash
-   git clone https://github.com/seu-usuario/Bitcoin-Price.git
+   git clone https://github.com/ViniSoaresDEV/Bitcoin-Price.git
    ```
 
 2. Navegue até o diretório do projeto:
